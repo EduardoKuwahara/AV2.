@@ -11,15 +11,17 @@ type Props = {
 };
 
 const AssociateModal: React.FC<Props> = ({ associarData, setAssociarData, pecas, etapas, onClose, onAssociar }) => {
+  const { tipo, valor } = associarData;
+
   useEffect(() => {
-    if (associarData.tipo === 'peca' && pecas.length > 0 && !associarData.valor) {
-      setAssociarData({ ...associarData, valor: pecas[0].nome });
+    if (tipo === 'peca' && pecas.length > 0 && !valor) {
+      setAssociarData((prev: any) => ({ ...prev, valor: pecas[0].nome }));
     }
-    if (associarData.tipo === 'etapa' && etapas.length > 0 && !associarData.valor) {
-      setAssociarData({ ...associarData, valor: etapas[0].nome });
+    if (tipo === 'etapa' && etapas.length > 0 && !valor) {
+      setAssociarData((prev: any) => ({ ...prev, valor: etapas[0].nome }));
     }
-  
-  }, [associarData.tipo, pecas, etapas]);
+
+  }, [tipo, valor, pecas, etapas, setAssociarData]);
   return (
     <div className="modal">
       <div className="modal-content">

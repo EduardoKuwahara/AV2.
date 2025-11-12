@@ -12,8 +12,6 @@ const EtapasPage: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [editingEtapa, setEditingEtapa] = useState<Etapa | null>(null);
   const [formData, setFormData] = useState({ nome: '', prazo: '', status: 'PENDENTE' });
-  const [showAssociateModal, setShowAssociateModal] = useState(false);
-  const [selectedEtapaName, setSelectedEtapaName] = useState<string>('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -57,15 +55,7 @@ const EtapasPage: React.FC = () => {
   };
 
   const handleAssociate = (nomeEtapa: string) => {
-    setSelectedEtapaName(nomeEtapa);
-    setShowAssociateModal(true);
-  };
-
-  const handleAssociateSuccess = () => {
-    setSuccess('Funcionário associado à etapa com sucesso!');
-    setShowAssociateModal(false);
-    setSelectedEtapaName('');
-    loadData();
+    setSuccess(`Associação para etapa "${nomeEtapa}" selecionada (não implementado no mock).`);
   };
 
   const handleDelete = async (nome: string) => {

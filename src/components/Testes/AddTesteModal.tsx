@@ -1,5 +1,4 @@
 import React from 'react';
-import type { Teste } from '../../services/api';
 
 type Props = {
   editingIndex: number | null;

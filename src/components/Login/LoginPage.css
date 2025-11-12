@@ -1,14 +1,12 @@
 /* Importe uma fonte moderna, como 'Inter' ou 'Poppins', no seu index.html ou index.css principal */
 /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
 
-/* Use a fonte em todo o corpo */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   margin: 0;
-  background-color: #f3f4f6; /* Um fundo cinza muito claro */
+  background-color: #f3f4f6; 
 }
 
-/* Container principal para centralizar o card */
 .login-page-outer {
   display: flex;
   justify-content: center;
@@ -19,7 +17,6 @@ body {
   background-color: #f3f4f6;
 }
 
-/* O card de login */
 .login-card {
   width: 100%;
   max-width: 520px;

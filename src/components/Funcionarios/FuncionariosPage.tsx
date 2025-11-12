@@ -5,7 +5,7 @@ import HeaderFuncionarios from './HeaderFuncionarios';
 import FuncionarioTable from './FuncionarioTable';
 import AddFuncionarioModal from './AddFuncionarioModal';
 import AssociateFuncionarioModal from './AssociateFuncionarioModal';
-import { showConfirm, showPrompt } from '../../utils/dialogs';
+import { showConfirm} from '../../utils/dialogs';
 
 const FuncionariosPage: React.FC = () => {
   const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
@@ -76,19 +76,6 @@ const FuncionariosPage: React.FC = () => {
   const openAssociateModal = (funcionario: Funcionario) => {
     setSelectedFuncionario(funcionario);
     setShowAssociateModal(true);
-  };
-
-  const handleAssociatePrompt = async (funcionario: Funcionario) => {
-    setError('');
-    try {
-      const nomeEtapa = showPrompt('Nome da etapa para associar o funcionário:');
-      if (!nomeEtapa) return;
-      await api.associateFuncionarioToEtapa(nomeEtapa, funcionario.id);
-      setSuccess('Funcionário associado à etapa com sucesso!');
-      loadData();
-    } catch (err: any) {
-      setError(err.message);
-    }
   };
 
   const handleDelete = async (funcionario: Funcionario) => {

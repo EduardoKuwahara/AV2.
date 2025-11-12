@@ -3,12 +3,7 @@ import { Aeronave, Peca, Etapa, Funcionario, Teste, User } from '../services/api
 
 
 export function verifyPassword(senha: string, storedHash: string, salt: string): boolean {
-  const simplePasswords: { [key: string]: string } = {
-    'admin': '123',
-    'Rafazelda': '123'
-  };
-  
-  return true; 
+  return senha === storedHash;
 }
 
 export const mockFuncionarios: Funcionario[] = [
